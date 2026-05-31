@@ -1,0 +1,274 @@
+<html lang="pt-br"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ArnCord</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#313338;
+    overflow:hidden;
+}
+
+.app{
+    display:flex;
+    height:100vh;
+}
+
+/* SERVERS */
+
+.servers{
+    width:72px;
+    background:#1e1f22;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding-top:10px;
+    gap:10px;
+}
+
+.server{
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    background:#5865f2;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.server:hover{
+    border-radius:16px;
+}
+
+/* CHANNELS */
+
+.channels{
+    width:240px;
+    background:#2b2d31;
+    display:flex;
+    flex-direction:column;
+}
+
+.top{
+    height:48px;
+    display:flex;
+    align-items:center;
+    padding-left:15px;
+    color:white;
+    font-weight:bold;
+    border-bottom:1px solid #1e1f22;
+}
+
+.channel-list{
+    flex:1;
+    padding:10px;
+}
+
+.channel{
+    padding:10px;
+    color:#b5bac1;
+    border-radius:8px;
+    cursor:pointer;
+    margin-bottom:5px;
+}
+
+.channel:hover{
+    background:#404249;
+    color:white;
+}
+
+.profile{
+    height:52px;
+    background:#232428;
+    display:flex;
+    align-items:center;
+    padding:10px;
+    gap:10px;
+}
+
+.avatar{
+    width:35px;
+    height:35px;
+    border-radius:50%;
+    background:#5865f2;
+}
+
+.username{
+    color:white;
+    font-size:14px;
+}
+
+.tag{
+    color:#aaa;
+    font-size:12px;
+}
+
+/* CHAT */
+
+.chat{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+}
+
+.chat-header{
+    height:48px;
+    border-bottom:1px solid #1e1f22;
+    display:flex;
+    align-items:center;
+    padding-left:20px;
+    color:white;
+    font-weight:bold;
+}
+
+.messages{
+    flex:1;
+    overflow-y:auto;
+    padding:20px;
+}
+
+.message{
+    margin-bottom:15px;
+}
+
+.author{
+    color:white;
+    font-weight:bold;
+    margin-right:8px;
+}
+
+.text{
+    color:#dcddde;
+}
+
+.send-box{
+    padding:20px;
+    display:flex;
+    gap:10px;
+}
+
+.send-box input{
+    flex:1;
+    padding:15px;
+    border:none;
+    border-radius:8px;
+    background:#383a40;
+    color:white;
+    outline:none;
+}
+
+.send-box button{
+    width:90px;
+    border:none;
+    border-radius:8px;
+    background:#5865f2;
+    color:white;
+    cursor:pointer;
+}
+
+.send-box button:hover{
+    opacity:.9;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <div class="servers">
+        <div class="server">A</div>
+        <div class="server">G</div>
+        <div class="server">S</div>
+    </div>
+
+    <div class="channels">
+        <div class="top">ArnCord</div>
+
+        <div class="channel-list">
+            <div class="channel"># geral</div>
+            <div class="channel"># jogos</div>
+            <div class="channel"># memes</div>
+            <div class="channel"># musica</div>
+        </div>
+
+        <div class="profile">
+            <div class="avatar"></div>
+
+            <div>
+                <div class="username">Arnaldo</div>
+                <div class="tag">#0001</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="chat">
+
+        <div class="chat-header">
+            # geral
+        </div>
+
+        <div class="messages" id="messages">
+
+            <div class="message">
+                <span class="author">Sistema</span>
+                <span class="text">Bem-vindo ao ArnCord!</span>
+            </div>
+
+        </div>
+
+        <div class="send-box">
+            <input type="text" id="msg" placeholder="Enviar mensagem">
+            <button onclick="sendMessage()">Enviar</button>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+function sendMessage(){
+
+    const input = document.getElementById("msg");
+    const messages = document.getElementById("messages");
+
+    if(input.value.trim() === "") return;
+
+    const div = document.createElement("div");
+
+    div.className = "message";
+
+    div.innerHTML = `
+        <span class="author">Você</span>
+        <span class="text">${input.value}</span>
+    `;
+
+    messages.appendChild(div);
+
+    messages.scrollTop = messages.scrollHeight;
+
+    input.value = "";
+}
+
+document.getElementById("msg").addEventListener("keypress", function(e){
+
+    if(e.key === "Enter"){
+        sendMessage();
+    }
+
+});
+</script>
+
+
+</body></html>
